@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>EXTERNAL WILLPOWER | Execution Enforcement</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    
+
     <style>
         /* --- CORE VARIABLES & RESET --- */
         :root {
@@ -27,7 +27,7 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        
+
         body {
             background-color: var(--bg-color);
             color: var(--text-primary);
@@ -41,11 +41,11 @@
         h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1rem; }
         h2 { font-size: 2.5rem; margin-bottom: 2rem; border-left: 4px solid var(--accent-color); padding-left: 1rem; }
         p { margin-bottom: 1.5rem; color: #ccc; }
-        
+
         .highlight { color: var(--accent-color); font-weight: bold; }
         .danger { color: var(--danger-color); }
         .text-center { text-align: center; }
-        
+
         /* --- UTILITIES --- */
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
         .btn {
@@ -83,7 +83,7 @@
         .nav-links { list-style: none; display: flex; gap: 30px; }
         .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; text-transform: uppercase; transition: var(--transition); }
         .nav-links a:hover { color: var(--text-primary); }
-        
+
         /* Mobile Menu Toggle */
         .menu-toggle { display: none; cursor: pointer; color: white; font-size: 1.5rem; }
 
@@ -112,11 +112,11 @@
 
         /* --- SECTIONS GENERAL --- */
         section { padding: 100px 0; border-bottom: 1px solid #1a1a1a; }
-        
+
         /* --- CONCEPT & HOW IT WORKS --- */
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
         .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
-        
+
         .step-card {
             background: var(--surface-color);
             padding: 30px;
@@ -146,7 +146,7 @@
         .price-title { font-size: 1.5rem; margin-bottom: 10px; }
         .price-amount { font-size: 2.5rem; font-family: var(--font-heading); margin-bottom: 20px; }
         .price-features li { border-bottom: 1px solid #222; padding: 10px 0; font-size: 0.9rem; }
-        
+
         /* --- FORMS --- */
         form { background: var(--surface-color); padding: 40px; border: 1px solid var(--border-color); max-width: 600px; margin: 0 auto; }
         .form-group { margin-bottom: 20px; text-align: left; }
@@ -163,9 +163,19 @@
         input:focus, select:focus, textarea:focus { outline: none; border-color: var(--text-primary); }
 
         /* --- PAYMENTS & ABOUT --- */
-        .payment-box { border: 1px solid var(--text-primary); padding: 30px; text-align: center; margin: 30px auto; max-width: 500px; }
-        .upi-id { font-size: 1.5rem; font-family: var(--font-heading); margin: 20px 0; background: #222; padding: 10px; }
-        
+        .payment-box { border: 1px solid var(--text-primary); padding: 30px; text-align: center; margin: 30px auto; max-width: 700px; }
+        .upi-id { font-size: 1.2rem; font-family: var(--font-heading); margin: 20px 0; background: #222; padding: 10px; }
+        .small { font-size: 0.9rem; color: #bbb; }
+
+        /* QR & helpers */
+        .qr-wrap { display: flex; gap: 20px; align-items: center; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+        .qr-img { border: 1px solid #222; padding: 10px; background: #000; display: inline-block; }
+        .amount-box { font-size: 1.4rem; margin-top: 10px; }
+
+        /* --- RULES --- */
+        .rules-card { background: var(--surface-color); padding: 30px; border: 1px solid var(--border-color); color: #ddd; }
+        .rules-card h3 { margin-bottom: 12px; text-transform: none; font-family: var(--font-heading); }
+
         /* --- FOOTER --- */
         footer { padding: 80px 0; text-align: center; border-top: 1px solid var(--border-color); background: #080808; }
         .social-links { margin: 20px 0; }
@@ -180,7 +190,9 @@
             .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: var(--bg-color); padding: 20px; text-align: center; }
             .nav-links.active { display: flex; }
             .menu-toggle { display: block; }
+            .qr-wrap { flex-direction: column; }
         }
+
     </style>
 </head>
 <body>
@@ -195,6 +207,7 @@
                 <li><a href="#roles">Roles</a></li>
                 <li><a href="#pricing">Modes & Pricing</a></li>
                 <li><a href="#join">Join Now</a></li>
+                <li><a href="#rules">Rules & Policies</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -205,9 +218,9 @@
         <div class="container fade-in-section">
             <h1>EXTERNAL WILLPOWER</h1>
             <p style="text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px;">Because knowing isn’t enough</p>
-            
+
             <div class="hero-punchline" id="punchline-container">
-                </div>
+            </div>
 
             <div style="margin-top: 30px;">
                 <a href="#join-chaser" class="btn btn-primary">Become a Chaser</a>
@@ -298,7 +311,7 @@
         <div class="container">
             <h2 class="text-center">Modes & Pricing</h2>
             <p class="text-center">Choose how much pressure you can handle.</p>
-            
+
             <div class="pricing-grid">
                 <div class="price-card">
                     <div class="price-title">🟢 Soft Mode</div>
@@ -342,10 +355,11 @@
         </div>
     </section>
 
+    <!-- JOIN / PAYMENT SECTION -->
     <section id="join" class="fade-in-section">
         <div class="container">
-            
-            <div id="join-chaser" style="margin-bottom: 80px;">
+
+            <div id="join-chaser" style="margin-bottom: 40px;">
                 <h2 class="text-center">Become a Chaser</h2>
                 <p class="text-center">Stop lying to yourself. Start paying for accountability.</p>
                 <form action="https://formspree.io/f/mnjjjwdw" method="POST" id="chaserForm">
@@ -367,18 +381,18 @@
                     </div>
                     <div class="form-group">
                         <label>Accountability Period</label>
-                        <select name="period">
-                            <option value="14 Days">14 Days</option>
-                            <option value="1 Month">1 Month</option>
-                            <option value="3 Months">3 Months</option>
+                        <select name="period" id="periodSelect" onchange="updatePaymentDisplay()">
+                            <option value="14">14 Days</option>
+                            <option value="30">1 Month</option>
+                            <option value="90">3 Months</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label>Mode Selection</label>
                         <select name="mode" id="modeSelect" onchange="updatePaymentDisplay()">
-                            <option value="Soft Mode - 2000">Soft Mode (₹2000)</option>
-                            <option value="Firm Mode - 3500">Firm Mode (₹3500)</option>
-                            <option value="Hard Mode - 5000">Hard Mode (₹5000 + Bond)</option>
+                            <option value="Soft Mode|2000">Soft Mode (₹2000)</option>
+                            <option value="Firm Mode|3500">Firm Mode (₹3500)</option>
+                            <option value="Hard Mode|5000">Hard Mode (₹5000 + Bond)</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -387,7 +401,7 @@
                     </div>
                     <div class="form-group">
                         <label>Transaction Reference ID</label>
-                        <input type="text" name="transaction_id" placeholder="Pay below, then enter ID here" required>
+                        <input type="text" name="transaction_id" placeholder="Pay using QR then enter TXN ID here" required>
                     </div>
                     <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Protocol</button>
                     <p style="font-size: 0.8rem; margin-top: 10px; text-align: center; color: #666;">By submitting, you agree to our strict enforcement rules.</p>
@@ -397,18 +411,40 @@
             <div id="payments-section" class="payment-box fade-in-section">
                 <h3>Make Payment</h3>
                 <p>Payment is required before form submission verification.</p>
-                <div id="dynamic-amount" class="highlight" style="font-size: 1.2rem; margin: 10px 0;">Amount: ₹2000</div>
-                <div class="upi-id">surajshrivastava@fam</div>
-                <ol style="text-align: left; padding-left: 20px; font-size: 0.9rem; color: #aaa;">
-                    <li>Open your UPI App.</li>
-                    <li>Pay the amount corresponding to your mode.</li>
-                    <li>Copy the Transaction/Reference ID.</li>
-                    <li>Paste it in the form above.</li>
-                </ol>
-                <p class="danger" style="font-size: 0.8rem; margin-top: 15px;">Enrollment confirmed only after verification.</p>
+
+                <div id="dynamic-amount" class="highlight amount-box">Amount: ₹2000</div>
+                <div class="small">Selected Period: <span id="display-period">14 Days</span> — Selected Mode: <span id="display-mode">Soft Mode</span></div>
+
+                <div class="upi-id" id="upiIdText">surajshrivastava@fam</div>
+
+                <div class="small" style="margin-top:8px">Payment breakdown:</div>
+                <div class="small" id="breakdownBox" style="margin-top:6px; color:#ccc;"></div>
+
+                <div class="qr-wrap">
+                    <div>
+                        <div class="qr-img" id="qrContainer" style="display:inline-block;">
+                            <!-- QR image will be inserted here -->
+                            <img id="qrImage" src="" alt="QR Code" width="260" height="260" style="display:block;">
+                        </div>
+                        <div style="margin-top:10px; text-align:center;">
+                            <button class="btn" onclick="copyUPILink()" style="font-size:0.9rem; padding:8px 16px;">Copy UPI Link</button>
+                        </div>
+                    </div>
+
+                    <div style="max-width:320px; text-align:left;">
+                        <div class="small">UPI Link (tap/copy to pay):</div>
+                        <textarea id="upiLink" rows="4" style="width:100%; margin-top:8px; background:#050505; color:#fff; border:1px solid #222; padding:10px; font-family:monospace;" readonly></textarea>
+                        <ol style="text-align: left; padding-left: 20px; font-size: 0.9rem; color: #aaa; margin-top:10px;">
+                            <li>Open your UPI App or scan the QR above.</li>
+                            <li>Pay the exact amount shown.</li>
+                            <li>Copy the Transaction/Reference ID into the form above.</li>
+                        </ol>
+                        <p class="danger" style="font-size: 0.8rem; margin-top: 10px;">Enrollment confirmed only after verification.</p>
+                    </div>
+                </div>
             </div>
 
-            <div id="join-enforcer" style="margin-top: 100px; padding-top: 50px; border-top: 1px dashed #333;">
+            <div id="join-enforcer" style="margin-top: 60px; padding-top: 40px; border-top: 1px dashed #333;">
                 <h2 class="text-center" style="color: #666;">Become an Enforcer</h2>
                 <p class="text-center">Get paid to keep people disciplined.</p>
                 <form action="https://formspree.io/f/mnjjjwdw" method="POST">
@@ -436,6 +472,59 @@
         </div>
     </section>
 
+    <!-- RULES & POLICIES -->
+    <section id="rules" class="fade-in-section">
+        <div class="container">
+            <h2 class="text-center">Rules & Policies</h2>
+            <div class="rules-card" style="margin-top:30px;">
+                <h3>External Willpower – Key Rules & Policies</h3>
+
+                <p><strong>Service Definition</strong><br>
+                External Willpower provides paid accountability, not coaching, therapy, or guaranteed results.</p>
+
+                <h4>Chaser Responsibilities</h4>
+                <ul style="margin-left:18px; color:#ccc;">
+                    <li>Define goals clearly and realistically.</li>
+                    <li>Follow the chosen accountability mode (Soft / Firm / Hard).</li>
+                    <li>Respond to check-ins and cooperate with their allotted Enforcer.</li>
+                </ul>
+
+                <h4>Enforcer Responsibilities</h4>
+                <ul style="margin-left:18px; color:#ccc;">
+                    <li>Follow the agreed accountability mode strictly.</li>
+                    <li>Stay professional, consistent, and respectful.</li>
+                    <li>Treat their allotted Chaser's success as their priority.</li>
+                    <li>No abuse, threats, or manipulation.</li>
+                    <li>Provide their best effort and honest reporting.</li>
+                </ul>
+
+                <h4>Payments & Refunds</h4>
+                <ul style="margin-left:18px; color:#ccc;">
+                    <li>70% paid upfront to Enforcer for their time.</li>
+                    <li>20% held by the platform and released upon contract-based performance.</li>
+                    <li>10% platform fees.</li>
+                    <li>Refund allowed within 7 days only (subject to verification and platform policy).</li>
+                    <li>Request to change the Enforcer allowed within 7 days of enrollment.</li>
+                </ul>
+
+                <h4>Anonymity & Privacy</h4>
+                <ul style="margin-left:18px; color:#ccc;">
+                    <li>Anonymity is optional.</li>
+                    <li>User data is not sold or shared.</li>
+                </ul>
+
+                <h4>Prohibited Use</h4>
+                <ul style="margin-left:18px; color:#ccc;">
+                    <li>No harassment, abuse, or illegal activity.</li>
+                    <li>No dating, dependency, or emotional exploitation.</li>
+                    <li>Rule violations lead to immediate ban.</li>
+                </ul>
+
+                <p class="small" style="margin-top:12px; color:#bbb;">For full terms, refunds, dispute resolution, and enforcement details see our Terms & Refunds page (link in footer).</p>
+            </div>
+        </div>
+    </section>
+
     <section id="about" class="fade-in-section">
         <div class="container">
             <h2>About Us</h2>
@@ -444,7 +533,7 @@
                     <p><strong>Concept & Idea by Suraj Shrivastav</strong></p>
                     <p>External Willpower was born from a simple observation: Self-help books make you feel good, but they don't make you do the work. We stripped away the coaching, the motivational speeches, and the "you can do it" attitude.</p>
                     <p>We left only what works: <strong>Accountability.</strong></p>
-                    
+
                     <div style="background: #111; padding: 20px; border-left: 2px solid var(--accent-color); margin-top: 20px;">
                         <h4>Disclaimer</h4>
                         <p style="font-size: 0.9rem; margin: 0;">We do not guarantee outcomes. We enforce systems. Results depend entirely on your compliance with the enforcement protocols.</p>
@@ -470,7 +559,7 @@
                 <p><i class="fas fa-envelope"></i> srivastavsuraj262@gmail.com</p>
                 <p><i class="fab fa-instagram"></i> @suryaa_2.o</p>
             </div>
-            
+
             <div style="margin-top: 50px;">
                 <h3>Leave Feedback</h3>
                 <form action="https://formspree.io/f/mnjjjwdw" method="POST" style="margin-top: 20px;">
@@ -501,7 +590,7 @@
             <div class="social-links">
                 <a href="#">Terms</a>
                 <a href="#">Privacy</a>
-                <a href="#">Rules & Refunds</a>
+                <a href="#rules">Rules & Refunds</a>
             </div>
             <p style="font-size: 0.8rem; color: #444;">&copy; 2024 External Willpower. All rights reserved.</p>
         </div>
@@ -553,20 +642,108 @@
         setInterval(rotateText, 4000); // Change every 4 seconds
         rotateText(); // Initial call
 
-        // --- 2. DYNAMIC PAYMENT DISPLAY ---
-        function updatePaymentDisplay() {
-            const select = document.getElementById('modeSelect');
-            const display = document.getElementById('dynamic-amount');
-            const value = select.value;
-            
-            if (value.includes('2000')) {
-                display.innerText = "Amount: ₹2000";
-            } else if (value.includes('3500')) {
-                display.innerText = "Amount: ₹3500";
-            } else if (value.includes('5000')) {
-                display.innerHTML = "Amount: ₹5000 <br><span class='danger' style='font-size:0.9rem'>(+ ₹5000 Bond = ₹10,000 Total)</span>";
-            }
+        // --- 2. PAYMENT CALCULATION & QR GENERATION ---
+        const upiId = 'surajshrivastava@fam'; // central UPI id used for payments
+        const qrImageEl = document.getElementById('qrImage');
+        const upiLinkEl = document.getElementById('upiLink');
+        const dynamicAmountEl = document.getElementById('dynamic-amount');
+        const displayPeriodEl = document.getElementById('display-period');
+        const displayModeEl = document.getElementById('display-mode');
+        const breakdownBox = document.getElementById('breakdownBox');
+
+        function parseModeValue(modeValue) {
+            // modeValue = "Soft Mode|2000"
+            const parts = modeValue.split('|');
+            return { name: parts[0], fee: Number(parts[1] || 0) };
         }
+
+        function formatINR(amount) {
+            return '₹' + amount.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+        }
+
+        function updatePaymentDisplay() {
+            const modeSelect = document.getElementById('modeSelect');
+            const periodSelect = document.getElementById('periodSelect');
+
+            const mode = parseModeValue(modeSelect.value);
+            const periodDays = Number(periodSelect.value);
+
+            // Period label
+            let periodLabel = '';
+            if (periodDays === 14) periodLabel = '14 Days';
+            else if (periodDays === 30) periodLabel = '1 Month';
+            else if (periodDays === 90) periodLabel = '3 Months';
+            else periodLabel = periodDays + ' Days';
+
+            displayPeriodEl.innerText = periodLabel;
+            displayModeEl.innerText = mode.name;
+
+            // Calculate amount by rules:
+            // 14 Days -> half the chosen mode fee
+            // 1 Month (30 days) -> chosen mode fee
+            // 3 Months (90 days) -> 3x chosen mode fee
+            let multiplier = 1;
+            if (periodDays === 14) multiplier = 0.5;
+            else if (periodDays === 30) multiplier = 1;
+            else if (periodDays === 90) multiplier = 3;
+
+            let baseAmount = Math.round(mode.fee * multiplier);
+
+            // Hard Mode bond handling
+            let bond = 0;
+            if (mode.name.toLowerCase().includes('hard')) {
+                bond = 5000; // refundable bond
+            }
+
+            const total = baseAmount + bond;
+
+            // Update UI
+            dynamicAmountEl.innerHTML = `Amount: <strong>${formatINR(baseAmount)}</strong>` + (bond ? `<br><span class="danger" style="font-size:0.9rem">(+ ${formatINR(bond)} Bond = <strong>${formatINR(total)}</strong> Total)</span>` : '');
+            breakdownBox.innerHTML = `Base: ${formatINR(baseAmount)}${bond ? ` &nbsp;|&nbsp; Bond: ${formatINR(bond)} &nbsp;|&nbsp; Total: <strong>${formatINR(total)}</strong>` : ` &nbsp;|&nbsp; Total: <strong>${formatINR(total)}</strong>`}`;
+
+            // Generate UPI link
+            // upi://pay?pa=<vpa>&pn=<name>&am=<amount>&cu=INR&tn=<note>
+            // amount must be decimal with dot for intent; we'll format with 2 decimals for safety
+            const amountDecimal = (total).toFixed(2);
+            const note = encodeURIComponent(`${mode.name} | ${periodLabel} | External Willpower`);
+            const upiLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('External Willpower')}&am=${encodeURIComponent(amountDecimal)}&cu=INR&tn=${note}`;
+
+            // Put UPI link in textarea
+            upiLinkEl.value = upiLink;
+
+            // Generate QR image: use public QR API (data encoded)
+            // Using api: https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=<data>
+            const qrData = encodeURIComponent(upiLink);
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${qrData}`;
+
+            qrImageEl.src = qrUrl;
+            qrImageEl.alt = `Scan to pay ${formatINR(total)}`;
+            qrImageEl.onerror = function() {
+                // fallback small inline message if QR fails
+                qrImageEl.style.display = 'none';
+                const cont = document.getElementById('qrContainer');
+                if (!document.getElementById('qrFallback')) {
+                    const fallback = document.createElement('div');
+                    fallback.id = 'qrFallback';
+                    fallback.style.padding = '10px';
+                    fallback.style.color = '#ccc';
+                    fallback.innerText = `Scan not available — use the UPI link field to pay ${formatINR(total)}.`;
+                    cont.appendChild(fallback);
+                }
+            };
+        }
+
+        function copyUPILink() {
+            const link = upiLinkEl.value;
+            navigator.clipboard.writeText(link).then(() => {
+                alert('UPI link copied to clipboard');
+            }).catch(() => {
+                alert('Unable to copy. Please select and copy manually.');
+            });
+        }
+
+        // initial display
+        updatePaymentDisplay();
 
         // --- 3. SCROLL ANIMATIONS ---
         const observerOptions = { threshold: 0.1 };
@@ -587,20 +764,34 @@
         chaserForm.addEventListener('submit', function(e) {
             e.preventDefault();
             const formData = new FormData(chaserForm);
-            
+
+            // Basic client-side check: require transaction_id to be filled (user should paste TXN after paying)
+            if (!formData.get('transaction_id') || formData.get('transaction_id').trim().length < 3) {
+                alert('Please enter a valid Transaction Reference ID (TXN) after making payment.');
+                return;
+            }
+
             fetch("https://formspree.io/f/mnjjjwdw", {
                 method: "POST",
                 body: formData,
                 headers: { 'Accept': 'application/json' }
             }).then(response => {
                 if (response.ok) {
-                    // Redirect logic simulation or alert
                     alert("Protocol Submitted. Verification Pending.");
                     window.location.href = "#payments-section";
                     chaserForm.reset();
+                    // reset payment display to defaults
+                    setTimeout(() => {
+                        document.getElementById('modeSelect').selectedIndex = 0;
+                        document.getElementById('periodSelect').selectedIndex = 0;
+                        updatePaymentDisplay();
+                    }, 300);
                 } else {
                     alert("Submission failed. Please try again.");
                 }
+            }).catch(err => {
+                console.error(err);
+                alert("Submission failed (network). Please try again.");
             });
         });
 
@@ -609,6 +800,11 @@
             const nav = document.querySelector('.nav-links');
             nav.classList.toggle('active');
         }
+
+        // ensure payment display updates if user manipulates selects directly (additional safety)
+        document.getElementById('modeSelect').addEventListener('change', updatePaymentDisplay);
+        document.getElementById('periodSelect').addEventListener('change', updatePaymentDisplay);
+
     </script>
 </body>
 </html>
